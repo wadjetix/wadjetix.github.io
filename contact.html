@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hvgLgtZHezjRV+WP8/t1swSunP4CDrnkqF82yX28sHs=' 'sha256-zZfY36e03jyglYwhnGQ2W4geRoOhByZnMsrMUQqF6ec='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>تواصل معنا | WADJETIX</title><meta name="description" content="ابعت رسالة لفريق واجيتيكس.">
+<style>body{margin:0;background:#07070b;color:#f3e7c4;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}main{max-width:560px;margin:0 auto;padding:2rem 1.2rem}h1{color:#e8b94a}label{display:block;margin:1rem 0 .3rem}input,textarea{width:100%;box-sizing:border-box;padding:.7rem;border-radius:10px;border:1px solid #6b5a2a;background:#12121a;color:#f3e7c4;font:inherit}button{margin-top:1.2rem;padding:.8rem 2rem;border:0;border-radius:999px;background:linear-gradient(90deg,#c9992f,#f9e3a0);color:#111;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}.hp{position:absolute;left:-9999px;height:0;overflow:hidden}.ok{color:#7fe08a}.err{color:#ff8a8a}a{color:#e8b94a}small{color:#b8a878}</style></head>
+<body><main><p><a href="/">الرئيسية</a></p><h1>تواصل معنا</h1>
+<p>اكتب رسالتك وهنقرأها. من غير روابط من فضلك، الرسائل اللي فيها روابط بتترفض لأسباب أمنية.</p>
+<form id="f" novalidate>
+<label for="name">الاسم</label><input id="name" name="name" maxlength="80" autocomplete="name" required>
+<label for="email">بريدك الإلكتروني (للرد عليك)</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+<label for="message">الرسالة</label><textarea id="message" name="message" rows="6" maxlength="2000" required></textarea>
+<div class="hp" aria-hidden="true"><label for="website">لا تملأ هذا الحقل</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button id="b" type="submit">إرسال</button><p id="m" role="status" aria-live="polite"></p>
+<small>الاسم والبريد والرسالة بتتحفظ عشان نرد عليك بس.</small></form></main>
+<script>(function(){var f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');
+var E={links:'الرسالة فيها رابط. الروابط مش مسموحة، اكتب الرسالة من غير روابط.',rate:'حاولت أكتر من مرة، جرّب بعد ساعة.',email:'البريد الإلكتروني مش مظبوط.',name:'اكتب اسمك (لحد 80 حرف).',message:'الرسالة لازم تكون من 5 لـ 2000 حرف.'};
+f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;m.textContent='';
+var d={name:f.name.value,email:f.email.value,message:f.message.value,website:f.website.value};
+fetch('https://wadjetix-site-trial.wadjetix.workers.dev/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){
+if(j.ok){f.reset();m.className='ok';m.textContent='وصلت رسالتك، شكرًا.'}else{m.className='err';m.textContent=E[j.error]||'حصلت مشكلة، جرّب تاني بعد شوية.'}b.disabled=false}).catch(function(){m.className='err';m.textContent='حصلت مشكلة في الاتصال.';b.disabled=false})});})();</script><script>(function(){try{if(navigator.doNotTrack==='1')return;fetch('https://wadjetix-site-trial.wadjetix.workers.dev/api/hit?p='+encodeURIComponent(location.pathname),{method:'POST',keepalive:true})}catch(e){}})();</script></body></html>

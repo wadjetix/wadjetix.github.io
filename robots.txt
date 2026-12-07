@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://wadjetix.github.io/sitemap.xml
+Disallow: /api/
+
+Sitemap: https://wadjetix.pages.dev/sitemap.xml

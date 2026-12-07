@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wadjetix",
   "compatibility_date": "2026-12-08",
+  "workers_dev": false,
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",

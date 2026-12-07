@@ -18,16 +18,13 @@ jobs:
       - name: Deploy
         run: |
           set +e
-          npx wrangler deploy 2>&1 | tee /tmp/deploy.log
-          code=${PIPESTATUS[0]}
-          echo "exit code: $code"
+          out=$(npx wrangler deploy 2>&1)
+          code=$?
+          printf '%s\n' "$out"
+          if [ $code -ne 0 ]; then
+            printf '%s\n' "$out" | tail -15 | while IFS= read -r line; do
+              clean=$(printf '%s' "$line" | tr '\n' ' ' | cut -c1-400)
+              echo "::error title=wrangler-output::${clean}"
+            done
+          fi
           exit $code
-      - name: Summarise deploy output
-        if: always()
-        run: |
-          {
-            echo '### Wrangler output (tail)'
-            echo '```'
-            tail -30 /tmp/deploy.log 2>/dev/null || echo 'no log'
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"

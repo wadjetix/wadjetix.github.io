@@ -1,0 +1,9 @@
+{
+  "name": "wadjetix-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WADJETIX site, served by the wadjetix Cloudflare Worker",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

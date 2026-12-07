@@ -1,0 +1,10 @@
+# Never publish these as site assets
+README.md
+.nojekyll
+.assetsignore
+wrangler.jsonc
+package.json
+package-lock.json
+node_modules
+.github
+old

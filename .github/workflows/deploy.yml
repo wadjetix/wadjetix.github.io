@@ -24,10 +24,8 @@ jobs:
           out=$(npx wrangler deploy 2>&1)
           code=$?
           printf '%s\n' "$out"
-          if [ $code -ne 0 ]; then
-            printf '%s\n' "$out" | tail -15 | while IFS= read -r line; do
-              clean=$(printf '%s' "$line" | tr '\n' ' ' | cut -c1-400)
-              echo "::error title=wrangler-output::${clean}"
-            done
-          fi
+          printf '%s\n' "$out" | tail -40 | while IFS= read -r line; do
+            clean=$(printf '%s' "$line" | tr '\n' ' ' | cut -c1-400)
+            echo "::notice title=wrangler-output::${clean}"
+          done
           exit $code

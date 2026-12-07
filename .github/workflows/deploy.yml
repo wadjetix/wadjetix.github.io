@@ -22,8 +22,9 @@ jobs:
           out=$(npx --yes wrangler@4 deploy 2>&1)
           code=$?
           printf '%s\n' "$out"
-          printf '%s\n' "$out" | tail -40 | while IFS= read -r line; do
+          echo "::warning title=wrangler-exit-code::${code}"
+          printf '%s\n' "$out" | grep -aE 'ERROR|Error|error|WARN|Failed|failed' | tail -20 | while IFS= read -r line; do
             clean=$(printf '%s' "$line" | tr '\n' ' ' | cut -c1-400)
-            echo "::notice title=wrangler-output::${clean}"
+            echo "::notice title=wrangler-error-line::${clean}"
           done
           exit $code

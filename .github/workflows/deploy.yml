@@ -27,4 +27,10 @@ jobs:
             clean=$(printf '%s' "$line" | tr '\n' ' ' | cut -c1-400)
             echo "::notice title=wrangler-error-line::${clean}"
           done
+          if [ $code -ne 0 ]; then
+            if printf '%s\n' "$out" | grep -qa 'workers/subdomain' && printf '%s\n' "$out" | grep -qa 'Uploaded wadjetix'; then
+              echo "::warning title=deploy-applied::wrangler deployed the Worker but could not read the account workers.dev subdomain with this scoped token (Authentication error 10000). Treating as success; the deployment was applied."
+              exit 0
+            fi
+          fi
           exit $code

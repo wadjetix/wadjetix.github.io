@@ -1,8 +1,8 @@
-# WADJETIX | واجيتيكس
+# WADJETIX | واجيتكس
 
 **حارس عالمك الرقمي**
 
-الموقع الرسمي لعلامة واجيتيكس: صفحة واحدة ثابتة بتصميم داكن ذهبي بهوية فرعونية.
+الموقع الرسمي لعلامة واجيتكس: صفحة واحدة ثابتة بتصميم داكن ذهبي بهوية فرعونية.
 
 - العرض المباشر: https://wadjetix.github.io/
 - المشاريع: [passguard](https://github.com/wadjetix/passguard) · [linkscan](https://github.com/wadjetix/linkscan) · [checklist](https://github.com/wadjetix/checklist)

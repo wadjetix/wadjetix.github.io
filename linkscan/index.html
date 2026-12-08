@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="حلّل شكل أي رابط واكشف علامات التصيّد قبل أن تفتحه: نطاقات مقلّدة، وعناوين IP، وروابط مختصرة، وغيرها.">
+<meta name="theme-color" content="#07080c">
+<title>فاحص الروابط المشبوهة | WADJETIX</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://wadjetix.pages.dev/linkscan/"><meta property="og:type" content="website"><meta property="og:title" content="فاحص الروابط المشبوهة | WADJETIX"><meta property="og:description" content="حلّل شكل أي رابط واكشف علامات التصيّد قبل أن تفتحه: نطاقات مقلّدة، وعناوين IP، وروابط مختصرة، وغيرها."><meta property="og:url" content="https://wadjetix.pages.dev/linkscan/"><meta property="og:image" content="https://wadjetix.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "فاحص الروابط المشبوهة", "description": "حلّل شكل أي رابط واكشف علامات التصيّد قبل أن تفتحه: نطاقات مقلّدة، وعناوين IP، وروابط مختصرة، وغيرها.", "url": "https://wadjetix.pages.dev/linkscan/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "WADJETIX", "url": "https://wadjetix.pages.dev/"}}</script></head>
+<body>
+<header><a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="10" y1="0" x2="90" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e8b84a"/><stop offset="1" stop-color="#9a6d1c"/></linearGradient></defs><path d="M50 6 88.7 27.1V56.6C88.7 77.3 67.6 90.5 50 96.2 32.4 90.5 11.3 77.3 11.3 56.6V27.1Z" fill="none" stroke="url(#g)" stroke-width="6"/><path d="M26 52Q50 32 74 52Q50 70 26 52Z" fill="none" stroke="url(#g)" stroke-width="4"/><circle cx="50" cy="52" r="7" fill="url(#g)"/></svg><span>WADJETIX</span></a><a class="gh" href="https://github.com/wadjetix/linkscan" rel="noopener noreferrer">GitHub</a></header>
+<main>
+<h1>فاحص الروابط المشبوهة</h1>
+<p class="lead">حلّل شكل أي رابط واكشف علامات التصيّد قبل أن تفتحه: نطاقات مقلّدة، وعناوين IP، وروابط مختصرة، وغيرها.</p>
+<section class="card">
+<label for="u">الصق الرابط المشبوه هنا (لا تفتحه)</label>
+<input id="u" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com/login" dir="ltr">
+<div class="row"><button class="btn" id="go" type="button">افحص الرابط</button><button class="btn ghost" id="demo" type="button">جرّب مثالًا مشبوهًا</button></div>
+</section>
+<section class="card" id="res" hidden>
+<div class="verdict" id="verdict"></div>
+<div class="meter"><i id="bar"></i></div>
+<div class="grid">
+<div class="kv"><b>النطاق الأساسي</b><span class="mono" id="host"></span></div>
+<div class="kv"><b>درجة الخطر</b><span id="score"></span></div>
+</div>
+<ul class="list" id="flags"></ul>
+</section>
+<section class="card"><b>ماذا يفحص؟</b><p>عنوان IP بدل اسم نطاق، وعلامة @ المخادعة، والنطاقات المشفّرة (Punycode) والحروف المتشابهة، وكثرة النطاقات الفرعية، وامتدادات النطاق المعروفة بسوء السمعة، ومحاكاة أسماء العلامات الشهيرة بتغيير حرف أو أكثر، ومختصرات الروابط، وغياب HTTPS، وكلمات الاستدراج مثل verify وlogin. نتيجة الفحص تقدير مبني على الشكل فقط ولا تغني عن الحذر.</p></section>
+<p class="note">يعمل كل شيء داخل متصفحك فقط. لا يُرسَل أي شيء إلى أي خادم، ولا تُحفَظ بياناتك.<br><span dir="ltr" class="bidi">Everything runs locally in your browser. Nothing is sent anywhere.</span></p>
+</main>
+<footer>WADJETIX | حارس عالمك الرقمي · MIT License</footer>
+<script src="app.js"></script>
+</body>
+</html>

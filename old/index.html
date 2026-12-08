@@ -262,5 +262,6 @@ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length
 addEventListener('resize',rs);rs();
 (function draw(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(232,184,74,${.25+p.a*.6})`;cx.fill()});requestAnimationFrame(draw)})();
 </script>
+<script>(function(){if(location.hostname!=='htmlpreview.github.io')return;var B='https://raw.githubusercontent.com/wadjetix/wadjetix.github.io/redesign-v3/';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|\/\/)/.test(h))return;e.preventDefault();location.href='https://htmlpreview.github.io/?'+B+h.replace(/^\.\//,'');},true);})();</script>
 </body>
 </html>

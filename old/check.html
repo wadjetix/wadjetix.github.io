@@ -478,4 +478,5 @@ $('go').onclick=function(){render(WXS.analyze($('msg').value))};
 $('clr').onclick=function(){$('msg').value='';$('out').style.display='none';$('out').textContent='';last=null};
 var sb=$('samples');SAMPLES.forEach(function(s){var b=el('button','chip',s[0]);b.type='button';b.onclick=function(){$('msg').value=s[1];render(WXS.analyze(s[1]))};sb.appendChild(b)});
 })();
-</script></body></html>
+</script><script>(function(){if(location.hostname!=='htmlpreview.github.io')return;var B='https://raw.githubusercontent.com/wadjetix/wadjetix.github.io/redesign-v3/';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href');if(!h)return;if(/^(https?:|mailto:|tel:|#|\/\/)/.test(h))return;e.preventDefault();location.href='https://htmlpreview.github.io/?'+B+h.replace(/^\.\//,'');},true);})();</script>
+</body></html>

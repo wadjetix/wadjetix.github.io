@@ -103,18 +103,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hero h1{font-size:clamp(2.8rem,6vw,5.2rem);margin-bottom:0}
 .techs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.techs span{padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--gold);background:rgba(232,184,74,.06);font-family:system-ui,sans-serif}
 
-#gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(232,184,74,.28),rgba(7,8,12,.96) 62%),#07080c;transition:opacity .9s ease,visibility .9s}
-#gate::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(232,184,74,.07) 0 3deg,transparent 3deg 12deg);-webkit-mask:radial-gradient(circle at 50% 42%,#000,transparent 70%);mask:radial-gradient(circle at 50% 42%,#000,transparent 70%);pointer-events:none}
-#gate.out{opacity:0;visibility:hidden}
-#gate .gem{width:clamp(130px,26vw,200px);height:auto;position:relative;filter:drop-shadow(0 0 34px rgba(232,184,74,.55));animation:gpulse 3.2s ease-in-out infinite}
-@keyframes gpulse{50%{filter:drop-shadow(0 0 54px rgba(255,214,120,.85))}}
-#gate .gl{font-family:Cairo,sans-serif;font-weight:800;letter-spacing:.2em;font-size:clamp(1.3rem,4vw,1.8rem);position:relative}
-#gate .gt{font-family:"Reem Kufi",Cairo,sans-serif;color:var(--gold);font-size:clamp(1.1rem,3.4vw,1.5rem);position:relative}
-#gate button{position:relative;margin-top:10px;font-family:Cairo,sans-serif;font-size:1.65rem;font-weight:800;padding:10px 72px;border-radius:999px;border:1px solid var(--gold);color:#1a1204;background:linear-gradient(110deg,var(--gold3),var(--gold) 40%,var(--gold2));cursor:pointer;box-shadow:0 0 30px rgba(232,184,74,.4)}
-#gate button:hover{box-shadow:0 0 46px rgba(255,214,120,.7)}
 #snd{position:fixed;left:16px;bottom:16px;z-index:9000;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(7,8,12,.78);color:var(--gold);display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
 #snd.on{display:flex}#snd svg{width:22px;height:22px}#snd .x{display:none}#snd.mu .w{display:none}#snd.mu .x{display:block}
-body.locked{overflow:hidden}
 
 #intro{max-width:1100px;margin:0 auto;padding:96px 20px 10px;text-align:center}
 #intro .sec-h{margin-bottom:26px}
